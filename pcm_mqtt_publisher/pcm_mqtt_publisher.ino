@@ -33,11 +33,6 @@
 //= CONSTANTS ======================================================================================
 const byte LED_INDICATOR_PIN = LED_BUILTIN;  // choose the pin for the LED // D13
 //------------------------------------------------
-const char host_name[] = HOST_NAME;
-
-// WiFi credentials (password to "" for open networks)
-const char ssid[] = WIFI_SSID;
-const char pass[] = WIFI_PASSWORD;
 
 //= VARIABLES ======================================================================================
 WiFiClient espClient;
@@ -70,30 +65,9 @@ void setup() {
   debugPrintln(F("START-UP <<<<<<<<<<<<<<<"));
 }
 //**************************************************************************************************
-void wifi_Setup() {
-  delay(TIME_TICK);
-  WiFi.hostname(host_name);
-  WiFi.setOutputPower(0);  // Sets WiFi RF power output to lowest level, lowest RF power usage
-  // We start by connecting to a WiFi network
-  debugPrintln(F(""));
-  debugPrint(F("Connecting to "));
-  debugPrint(ssid);
-
-  WiFi.begin(ssid, pass);
-
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(50 * TIME_TICK);
-    debugPrint(F("."));
-  }
-
-  debugPrintln(F(""));
-  debugPrint(F("WiFi connected | "));
-  debugPrint(F("IP address: "));
-  debugPrintln(WiFi.localIP());
-}
-//**************************************************************************************************
 //OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 void loop() {
+  wifi_MaintainConnection();
   mqtt_MaintainConnection();
   //
   if (comm_ActIfReceivedMessage() && mqtt_ShouldPublish()) {
