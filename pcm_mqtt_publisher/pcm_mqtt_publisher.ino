@@ -11,10 +11,10 @@
 */
 //= DEFINES ========================================================================================
 //
-#define PUBLISH_PORT_TOPIC "home/pcm/unit-A/port/"
-#define PUBLISH_STATUS_TOPIC "home/pcm/unit-A/status"
-
-#define SUBSCRIBE_TOPIC "home/pcm/unit-A/command/+"
+#define MQTT_BASE_TOPIC "home/pcm/unit-A"
+#define PUBLISH_PORT_TOPIC MQTT_BASE_TOPIC "/port/"
+#define PUBLISH_STATUS_TOPIC MQTT_BASE_TOPIC "/status"
+#define SUBSCRIBE_TOPIC MQTT_BASE_TOPIC "/command/+"
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 //#define DEBUG

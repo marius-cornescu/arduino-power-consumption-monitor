@@ -3,7 +3,12 @@
 //= INCLUDES =======================================================================================
 #include "Common.h"
 #include "Secrets.h"
-#include <ESP8266WiFi.h>
+
+#if defined(ESP8266)
+  #include <ESP8266WiFi.h>
+#elif defined(ESP32)
+  #include <WiFi.h>
+#endif
 
 //= CONSTANTS ======================================================================================
 const char host_name[] = HOST_NAME;
@@ -25,24 +30,27 @@ void wifi_Setup() {
   debugPrintln(F("Wifi:Setup >>>"));
   //..............................
   delay(TIME_TICK);
+#if defined(ESP8266)
   WiFi.hostname(host_name);
   WiFi.setOutputPower(0);  // Sets WiFi RF power output to lowest level, lowest RF power usage
+#elif defined(ESP32)
+  WiFi.setHostname(host_name);
+#endif
   // We start by connecting to a WiFi network
   debugPrintln(F(""));
-  debugPrint(F("Connecting to "));
+  debugPrint(F("Connecting to ["));
   debugPrint(ssid);
+  debugPrint(F("] "));
 
   WiFi.begin(ssid, pass);
 
   while (WiFi.status() != WL_CONNECTED) {
     delay(50 * TIME_TICK);
-    debugPrint(F("."));
+    debugPrint(F("*"));
   }
 
   debugPrintln(F(""));
-  debugPrint(F("WiFi connected | "));
-  debugPrint(F("IP address: "));
-  debugPrintln(WiFi.localIP());
+  debugPrintln(wifi_GetConnectionStatusText());
   //..............................
   delay(10 * TIME_TICK);
   debugPrintln(F("Wifi:Setup <<<"));
@@ -65,5 +73,17 @@ void wifi_MaintainConnection() {
       wifiDisconnectTime = 0; // Reset the disconnect time if WiFi is connected
     }
   }
+}
+//==================================================================================================
+const char* wifi_GetConnectionStatusText() {
+  static char statusBuffer[48];
+
+  if (WiFi.status() == WL_CONNECTED) {
+    String ipAddress = WiFi.localIP().toString();
+    snprintf(statusBuffer, sizeof(statusBuffer), "WiFi %s", ipAddress.c_str());
+    return statusBuffer;
+  }
+
+  return "WiFi disconnected";
 }
 //==================================================================================================
