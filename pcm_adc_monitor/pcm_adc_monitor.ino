@@ -26,7 +26,7 @@
 //= CONSTANTS ======================================================================================
 const byte LED_INDICATOR_PIN = LED_BUILTIN;  // choose the pin for the LED // D13
 //------------------------------------------------
-const float OPERATING_VOLTAGE = 5.0;
+const float OPERATING_VOLTAGE = 5.5;
 //
 const byte MEASUREMENT_COUNT = 5;
 //------------------------------------------------
