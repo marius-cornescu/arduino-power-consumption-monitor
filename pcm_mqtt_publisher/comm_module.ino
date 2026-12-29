@@ -65,10 +65,12 @@ void _Payload_To_Data() {
   char valueString[INT_AS_CHAR_SIZE + 1];
   for (byte pinId = 0; pinId < ANALOG_PIN_COUNT; pinId++) {
     memcpy(valueString, &payload[pinId * INT_AS_CHAR_SIZE], INT_AS_CHAR_SIZE);
+    valueString[INT_AS_CHAR_SIZE] = '\0';
     voltage[pinId] = atoi(valueString);
   }
   // read Vcc from payload
   memcpy(valueString, &payload[ANALOG_PIN_COUNT * INT_AS_CHAR_SIZE], INT_AS_CHAR_SIZE);
+  valueString[INT_AS_CHAR_SIZE] = '\0';
   voltage_supply = atoi(valueString);
 }
 //==================================================================================================

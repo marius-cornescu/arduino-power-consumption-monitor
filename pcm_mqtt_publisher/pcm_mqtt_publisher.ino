@@ -31,7 +31,9 @@
 #include <Wire.h>
 
 //= CONSTANTS ======================================================================================
-const byte LED_INDICATOR_PIN = LED_BUILTIN;  // choose the pin for the LED // D13
+const byte LED_INDICATOR_PIN = LED_BUILTIN;  // onboard LED
+const byte LED_ON_LEVEL = LOW;
+const byte LED_OFF_LEVEL = HIGH;
 //------------------------------------------------
 
 //= VARIABLES ======================================================================================
@@ -54,6 +56,7 @@ void setup() {
   //..............................
   // initialize digital pin LED_INDICATOR_PIN as an output.
   pinMode(LED_INDICATOR_PIN, OUTPUT);
+  digitalWrite(LED_INDICATOR_PIN, LED_OFF_LEVEL);
   //..............................
   //
   wifi_Setup();
@@ -82,7 +85,7 @@ void loop() {
 void publishVoltageDataToMqtt() {
   _printVoltageData();
 
-  digitalWrite(LED_INDICATOR_PIN, LOW);
+  digitalWrite(LED_INDICATOR_PIN, LED_ON_LEVEL);
   //
   for (byte pinId = 0; pinId < ANALOG_PIN_COUNT; pinId++) {
     char port_topic[] = PUBLISH_PORT_TOPIC;
@@ -100,11 +103,11 @@ void publishVoltageDataToMqtt() {
   utoa((unsigned)voltage_supply, statusReport, 10);
   mqtt_PublishString(PUBLISH_STATUS_TOPIC, statusReport);
   //
-  digitalWrite(LED_INDICATOR_PIN, HIGH);
+  digitalWrite(LED_INDICATOR_PIN, LED_OFF_LEVEL);
 }
 //==================================================================================================
 void publishStatusDataToMqtt() {
-  digitalWrite(LED_INDICATOR_PIN, LOW);
+  digitalWrite(LED_INDICATOR_PIN, LED_ON_LEVEL);
   //
   // could print sw version; params like PUBLISH_COLLDOWN_TIME
   //
@@ -112,7 +115,7 @@ void publishStatusDataToMqtt() {
   utoa((unsigned)voltage_supply, statusReport, 10);
   mqtt_PublishString(PUBLISH_STATUS_TOPIC, statusReport);
   //
-  digitalWrite(LED_INDICATOR_PIN, HIGH);
+  digitalWrite(LED_INDICATOR_PIN, LED_OFF_LEVEL);
 }
 //==================================================================================================
 //==================================================================================================

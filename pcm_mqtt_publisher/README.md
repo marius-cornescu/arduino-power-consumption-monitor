@@ -18,4 +18,5 @@ https://diyi0t.com/increase-the-number-of-analog-inputs-with-an-analog-multiplex
 ╚══ IRAM     28347    code in IRAM    
 . Code in flash (default, ICACHE_FLASH_ATTR), used 253464 / 1048576 bytes (24%)
 ║   SEGMENT  BYTES    DESCRIPTION
-╚══ IROM     253464   code in flash   
+╚══ IROM     253464   code in flash
+

@@ -32,15 +32,14 @@ void mqtt_Setup() {
 void mqtt_MaintainConnection() {
   byte retry = 5;
   while (!mqttClient.connected() && retry > 0) {
-    mqtt_Reconnect();
+    mqtt_Reconnect(10);
     retry--;
   }
   mqttClient.loop();
 }
 //==================================================================================================
-void mqtt_Reconnect() {
-  // Loop until we're reconnected
-  while (!mqttClient.connected()) {
+void mqtt_Reconnect(byte retryCount) {
+  for (byte attempt = 0; attempt < retryCount && !mqttClient.connected(); attempt++) {
     debugPrint(F("Attempting MQTT connection..."));
     // Attempt to connect
     if (mqttClient.connect(HOST_NAME, MQTT_USERNAME, MQTT_PASSWORD)) {
@@ -50,9 +49,13 @@ void mqtt_Reconnect() {
     } else {
       debugPrint("failed, rc=");
       debugPrint(mqttClient.state());
-      debugPrintln(F(" try again in 5 seconds"));
-      // Wait 5 seconds before retrying
-      delay(5 * SEC);
+      if (attempt + 1 < retryCount) {
+        debugPrintln(F(" try again in 5 seconds"));
+        // Wait 5 seconds before retrying
+        delay(5 * SEC);
+      } else {
+        debugPrintln();
+      }
     }
   }
 }
@@ -62,9 +65,10 @@ void mqtt_Callback(char* topic, byte* message, unsigned int length) {
   debugPrint(topic);
   debugPrint(F(". Message: "));
 
+  String topicTemp(topic);
   String messageTemp;
 
-  for (int i = 0; i < length; i++) {
+  for (unsigned int i = 0; i < length; i++) {
     debugPrint((char)message[i]);
     messageTemp += (char)message[i];
   }
@@ -104,5 +108,13 @@ bool mqtt_ShouldPublish() {
     lastMqttPublish = millis();
     return true;
   }
+}
+//==================================================================================================
+const char* mqtt_GetConnectionStatusText() {
+  if (mqttClient.connected()) {
+    return "MQTT connected";
+  }
+
+  return "MQTT disconnected";
 }
 //==================================================================================================
